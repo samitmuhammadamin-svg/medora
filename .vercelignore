@@ -1,0 +1,5 @@
+training/
+tests/
+.git/
+.env*
+README.md
