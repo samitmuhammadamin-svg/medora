@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8f7">
+  <meta name="description" content="Explore trusted medical information with linked sources.">
+  <title>Medora — Medical knowledge, made clear.</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="Medora home"><span class="brand-mark"><i></i><i></i></span><span>medora<span class="brand-dot">.</span><small>HEALTH KNOWLEDGE</small></span></a>
+    <button class="new-chat" id="newChat"><span class="plus">＋</span> New conversation</button>
+    <p class="section-label">WORKSPACE</p>
+    <nav aria-label="Workspace">
+      <button class="nav-item selected" data-view="chat"><span class="nav-icon">◇</span> Ask Medora</button>
+      <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Knowledge library <span id="topicCount" class="nav-count"></span></button>
+    </nav>
+    <div class="history-head"><p class="section-label">RECENT QUESTIONS</p><button id="clearHistory" class="icon-button" title="Clear conversation history" aria-label="Clear conversation history">×</button></div>
+    <div id="history" class="history"><p class="muted small">Your conversations will appear here.</p></div>
+    <div class="sidebar-bottom">
+      <div class="source-note"><span class="shield">✓</span><div><strong>Trusted references</strong><p>Medical information from MedlinePlus.</p></div></div>
+      <button id="privacy" class="privacy-link">Privacy &amp; safe use <span>↗</span></button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="pageTitle">Ask Medora</strong></div>
+      <button id="showEvidence" class="mobile-evidence">Sources</button>
+      <div class="status" id="status"><span class="status-dot"></span> Loading library</div>
+    </header>
+    <section id="chatView" class="chat-view">
+      <div id="welcome" class="welcome">
+        <div class="intro-mark"><span class="sparkle">✳</span> MEDICAL KNOWLEDGE ASSISTANT</div>
+        <h1>Clarity starts with<br>the right <em>question.</em></h1>
+        <p class="intro-copy">Find understandable health information, grounded in trusted medical references. Every answer connects you to its source.</p>
+        <div class="question-label">Explore a topic</div>
+        <div class="suggestions">
+          <button data-question="What is type 2 diabetes?"><span class="tile-icon icon-green">◉</span><span><strong>Type 2 diabetes</strong><small>Understand blood sugar and insulin</small></span><span class="tile-action">↗</span></button>
+          <button data-question="What is high blood pressure?"><span class="tile-icon icon-red">♡</span><span><strong>Blood pressure</strong><small>Learn what the numbers mean</small></span><span class="tile-action">↗</span></button>
+          <button data-question="What is asthma?"><span class="tile-icon icon-blue">≋</span><span><strong>Asthma</strong><small>Explore airways and triggers</small></span><span class="tile-action">↗</span></button>
+          <button data-question="Why do antibiotics not work on viral infections?"><span class="tile-icon icon-yellow">✚</span><span><strong>Antibiotics</strong><small>Understand appropriate use</small></span><span class="tile-action">↗</span></button>
+        </div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="composer-area">
+        <form id="questionForm" class="composer">
+          <label class="sr-only" for="question">Ask a general health question</label>
+          <textarea id="question" rows="2" maxlength="800" placeholder="Ask a general health question..." required></textarea>
+          <div class="composer-footer"><span><span class="mini-shield">✓</span> General health information</span><span class="chars" id="charCount">0/800</span><button id="sendButton" type="submit" title="Send question">Ask <span>↑</span></button></div>
+        </form>
+        <p class="disclaimer">For education only. Not diagnosis or medical advice. Avoid sharing personal or identifying information.</p>
+      </div>
+    </section>
+    <section id="libraryView" class="library-view hidden">
+      <div class="library-intro"><div class="intro-mark">MEDICAL REFERENCE LIBRARY</div><h1>Explore health topics.</h1><p class="intro-copy">Browse concise, source-linked medical information.</p></div>
+      <div class="filters"><label class="search-field"><span>⌕</span><input id="librarySearch" placeholder="Search topics or keywords…" aria-label="Search medical topics"></label><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+      <div class="library-count" id="libraryCount"></div>
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+  </main>
+  <aside id="evidencePanel" class="evidence-panel">
+    <header class="panel-header"><div><span class="panel-kicker">SOURCE TRANSPARENCY</span><h2>Evidence</h2></div><button id="closeEvidence" class="icon-button close-evidence" aria-label="Close sources">×</button><span class="evidence-logo">▤</span></header>
+    <div id="evidenceEmpty" class="evidence-empty"><div class="document-icon"><span>≡</span><span class="doc-check">✓</span></div><h3>Answers with context</h3><p>Ask a question to see the references behind the answer.</p></div>
+    <div id="sourceList"></div>
+    <div class="panel-divider"></div>
+    <div class="workflow-head"><h3>Answer activity</h3><span class="live-dot"></span></div>
+    <div id="trace" class="trace"><p class="muted small">Activity appears after you submit a question.</p></div>
+    <div class="panel-footer"><span>ⓘ</span><p>Sources support education, not personal clinical decisions.</p></div>
+  </aside>
+</div>
+<dialog id="privacyDialog"><button class="dialog-close icon-button" aria-label="Close dialog" id="closePrivacy">×</button><h2>Privacy &amp; safe use</h2><p>Medora is an educational medical reference tool. It does not diagnose, prescribe or assess emergencies.</p><p>Conversation history stays in this page's memory and is cleared on reload. Questions are sent to the server and, when a model is connected, its hosting provider. Hosting providers may retain technical logs.</p><p>Do not enter names, medical records, personal symptoms, test results or other identifying information. For urgent concerns, contact local emergency services.</p><button class="dialog-action" id="understood">Understood</button></dialog>
+</body>
+</html>
